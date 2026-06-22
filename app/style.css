@@ -170,6 +170,36 @@ section h2 {
 .color-circle.green { background: var(--green); }
 .color-circle.yellow { background: var(--yellow); }
 
+/* Mental State */
+.state-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.state-btn {
+    padding: 0.6rem 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.state-btn:hover {
+    background: var(--surface-hover);
+}
+
+.state-btn.selected {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+    color: var(--accent);
+    font-weight: 700;
+}
+
 /* Confidence Slider */
 .slider-container {
     padding: 0 0.5rem;
@@ -381,6 +411,10 @@ footer p {
     }
 
     .color-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .state-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
