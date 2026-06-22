@@ -18,6 +18,8 @@ const colorClassMap = {
 };
 
 let selectedColor = null;
+let selectedState = 'normal';
+let roundStartTime = null;
 
 // --- DOM Elements ---
 const colorBtns = document.querySelectorAll('.color-btn');
@@ -38,6 +40,7 @@ const progressBar = document.getElementById('progress-bar');
 const progressText = document.getElementById('progress-text');
 const newSessionBtn = document.getElementById('new-session-btn');
 const exportBtn = document.getElementById('export-btn');
+const stateBtns = document.querySelectorAll('.state-btn');
 
 // --- Session Management ---
 function getSessionId() {
@@ -118,8 +121,17 @@ colorBtns.forEach(btn => {
         colorBtns.forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         selectedColor = btn.dataset.color;
+        if (!roundStartTime) roundStartTime = performance.now();
         generateBtn.disabled = false;
         resultSection.classList.add('hidden');
+    });
+});
+
+stateBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        stateBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedState = btn.dataset.state;
     });
 });
 
@@ -132,6 +144,7 @@ generateBtn.addEventListener('click', () => {
 
     const prediction = selectedColor;
     const confidence = parseInt(confidenceSlider.value, 10);
+    const reactionTime = roundStartTime ? Math.round(performance.now() - roundStartTime) : 0;
 
     // Color se genera DESPUES de la eleccion
     const actualColor = generateRandomColor();
@@ -143,6 +156,8 @@ generateBtn.addEventListener('click', () => {
         session_id: getSessionId(),
         prediction: prediction,
         confidence: confidence,
+        mental_state: selectedState,
+        reaction_time_ms: reactionTime,
         actual_color: actualColor,
         correct: correct ? 1 : 0
     };
@@ -164,9 +179,10 @@ generateBtn.addEventListener('click', () => {
 
     updateStats();
 
-    // Reset for next attempt (keep slider, deselect color)
+    // Reset for next attempt (keep slider and state, deselect color)
     colorBtns.forEach(b => b.classList.remove('selected'));
     selectedColor = null;
+    roundStartTime = null;
     generateBtn.disabled = true;
 });
 
@@ -183,7 +199,7 @@ exportBtn.addEventListener('click', () => {
         return;
     }
 
-    const headers = ['timestamp', 'session_id', 'prediction', 'confidence', 'actual_color', 'correct'];
+    const headers = ['timestamp', 'session_id', 'prediction', 'confidence', 'mental_state', 'reaction_time_ms', 'actual_color', 'correct'];
     const rows = attempts.map(a =>
         headers.map(h => a[h]).join(',')
     );

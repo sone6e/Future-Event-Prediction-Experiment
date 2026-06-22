@@ -22,14 +22,16 @@ Proyecto de ciencia de datos para evaluar experimentalmente la capacidad humana 
 
 ### Variables registradas
 
-| Campo        | Descripcion                          |
-|-------------|--------------------------------------|
-| timestamp   | Fecha y hora ISO 8601                |
-| session_id  | Identificador de sesion              |
-| prediction  | Color elegido                        |
-| confidence  | Nivel de confianza (0-100)           |
-| actual_color| Color generado aleatoriamente        |
-| correct     | 1 = acierto, 0 = fallo              |
+| Campo            | Descripcion                                      |
+|-----------------|--------------------------------------------------|
+| timestamp       | Fecha y hora ISO 8601                            |
+| session_id      | Identificador de sesion                          |
+| prediction      | Color elegido                                    |
+| confidence      | Nivel de confianza (0-100)                       |
+| mental_state    | Estado mental (normal, concentrado, cansado, distraido) |
+| reaction_time_ms| Milisegundos entre primera interaccion y "Generar" |
+| actual_color    | Color generado aleatoriamente                    |
+| correct         | 1 = acierto, 0 = fallo                          |
 
 ### Meta de datos
 - Meta inicial: 1,000 intentos
@@ -57,13 +59,17 @@ Al completar los 5000 intentos, ejecutar los notebooks en `analysis/`:
 
 ### Analisis incluidos
 
-| # | Analisis            | Descripcion                                               |
-|---|---------------------|----------------------------------------------------------|
-| 1 | Precision global    | Accuracy total vs 25% esperado                           |
-| 2 | Confianza           | Precision por grupo de confianza (0-20, 21-40, ...)      |
-| 3 | Hora del dia        | Precision por franja horaria                             |
-| 4 | Rachas              | Racha maxima de aciertos y errores                       |
-| 5 | Monte Carlo         | 1M simulaciones de jugador aleatorio como baseline       |
+| # | Analisis              | Descripcion                                               |
+|---|-----------------------|----------------------------------------------------------|
+| 1 | Precision global      | Accuracy total vs 25% esperado                           |
+| 2 | Confianza             | Precision por grupo de confianza (0-20, 21-40, ...)      |
+| 3 | Hora del dia          | Precision por franja horaria                             |
+| 4 | Rachas                | Racha maxima de aciertos y errores                       |
+| 5 | Estado mental         | Precision por estado (normal, concentrado, cansado, distraido) |
+| 6 | Tiempo de reaccion    | Correlacion entre velocidad de decision y accuracy       |
+| 7 | Sesgo secuencial      | Patrones en predicciones (repeticion, alternancia)       |
+| 8 | Uniformidad RNG       | Chi-squared test de la distribucion del generador        |
+| 9 | Monte Carlo           | 1M simulaciones de jugador aleatorio como baseline       |
 
 ## Estructura
 
