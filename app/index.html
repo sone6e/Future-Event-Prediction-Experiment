@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Event Prediction Experiment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Future Event Prediction</h1>
+            <p class="subtitle">Experimento de prediccion de eventos aleatorios</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Sesion</span>
+                <span class="stat-value" id="session-id">1</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Intentos</span>
+                <span class="stat-value" id="total-attempts">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Meta</span>
+                <span class="stat-value">5000</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Sesion actual</span>
+                <span class="stat-value" id="session-attempts">0</span>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+            <span class="progress-text" id="progress-text">0%</span>
+        </div>
+
+        <section class="prediction-section">
+            <h2>1. Elige un color</h2>
+            <div class="color-grid">
+                <button class="color-btn" data-color="Rojo" id="btn-rojo">
+                    <div class="color-circle red"></div>
+                    <span>Rojo</span>
+                </button>
+                <button class="color-btn" data-color="Azul" id="btn-azul">
+                    <div class="color-circle blue"></div>
+                    <span>Azul</span>
+                </button>
+                <button class="color-btn" data-color="Verde" id="btn-verde">
+                    <div class="color-circle green"></div>
+                    <span>Verde</span>
+                </button>
+                <button class="color-btn" data-color="Amarillo" id="btn-amarillo">
+                    <div class="color-circle yellow"></div>
+                    <span>Amarillo</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="confidence-section">
+            <h2>2. Nivel de confianza</h2>
+            <div class="slider-container">
+                <input type="range" id="confidence-slider" min="0" max="100" value="50">
+                <div class="slider-labels">
+                    <span>0</span>
+                    <span class="confidence-value" id="confidence-value">50</span>
+                    <span>100</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="generate-section">
+            <button class="generate-btn" id="generate-btn" disabled>
+                3. Generar
+            </button>
+        </section>
+
+        <section class="result-section hidden" id="result-section">
+            <div class="result-card" id="result-card">
+                <div class="result-colors">
+                    <div class="result-color-item">
+                        <span class="result-label">Tu prediccion</span>
+                        <div class="result-circle" id="prediction-circle"></div>
+                        <span class="result-color-name" id="prediction-name"></span>
+                    </div>
+                    <div class="result-vs">vs</div>
+                    <div class="result-color-item">
+                        <span class="result-label">Resultado</span>
+                        <div class="result-circle" id="actual-circle"></div>
+                        <span class="result-color-name" id="actual-name"></span>
+                    </div>
+                </div>
+                <div class="result-message" id="result-message"></div>
+            </div>
+        </section>
+
+        <section class="actions-section">
+            <button class="action-btn" id="new-session-btn">Nueva Sesion</button>
+            <button class="action-btn" id="export-btn">Exportar CSV</button>
+        </section>
+
+        <footer>
+            <p>Los resultados se analizan solo al completar 5000 intentos.</p>
+            <p>No se revisan datos parciales para evitar sesgo.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
